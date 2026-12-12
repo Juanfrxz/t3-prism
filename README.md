@@ -1,5 +1,7 @@
 # Prism for T3 Code
 
+![Prism for T3 Code with a translucent chat composer over a sunlit meadow](./assets/prism-cover.png)
+
 **Adaptive frosted-glass theme for T3 Code** — futuristic translucent UI, floating frosted-glass terminal, energy-trail effort & provider-limit bars, native animated WebP wallpaper support, and GPU/RAM-optimized rendering.
 
 - **100% pure CSS & update-safe** (zero binary patches needed for the core theme).
