@@ -113,20 +113,26 @@ if (!opts.reset) {
   if (b) decls.push(`--pc-b:${b}`);
   if (c) decls.push(`--pc-c:${c}`);
 
-  if (opts.blur !== undefined) {
-    const bl = Math.max(0, Math.min(24, Number(opts.blur)));
+  const bl = opts.blur !== undefined ? Math.max(0, Math.min(24, Number(opts.blur))) : null;
+  const li = opts.brightness !== undefined ? Math.max(55, Math.min(125, Number(opts.brightness))) : null;
+  if (bl !== null) {
     decls.push(`--pc-blur:${bl}px`);
-    decls.push(`--pc-bf:${bl > 0 ? `blur(${bl}px) saturate(.9)` : "none"}`);
     decls.push(`--pc-bf-sm:${bl > 0 ? `blur(${Math.round(bl * 0.833)}px)` : "none"}`);
+  }
+  if (li !== null) {
+    decls.push(`--pc-light:${(li / 100).toFixed(2)}`);
+    decls.push(`--pc-flt:${li === 100 ? "none" : `brightness(${(li / 100).toFixed(2)})`}`);
+  }
+  if (bl !== null || li !== null) {
+    const effBl = bl ?? 12;
+    const effLi = li ?? 100;
+    const fl = effLi === 100 ? "" : `brightness(${(effLi / 100).toFixed(2)})`;
+    const bgBlur = effBl > 0 ? `${fl ? fl + " " : ""}blur(${effBl}px) saturate(.9)` : (fl || "none");
+    decls.push(`--pc-bg-blur:${bgBlur}`);
   }
   if (opts.glass !== undefined) {
     const gl = Math.max(10, Math.min(65, Number(opts.glass)));
     decls.push(`--pc-opacity:${((100 - gl) / 100).toFixed(2)}`);
-  }
-  if (opts.brightness !== undefined) {
-    const li = Math.max(55, Math.min(125, Number(opts.brightness)));
-    decls.push(`--pc-light:${(li / 100).toFixed(2)}`);
-    decls.push(`--pc-flt:${li === 100 ? "none" : `brightness(${(li / 100).toFixed(2)})`}`);
   }
   if (opts.color !== undefined) {
     const co = Math.max(0, Math.min(140, Number(opts.color)));

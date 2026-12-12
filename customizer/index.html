@@ -171,14 +171,15 @@ $("dl").onclick = async () => {
     if (!res.ok) throw new Error("Run via local server or clone repo so ../theme/prism.json is reachable.");
     const theme = await res.json();
     const bl = S.blur, li = S.light;
+    const fl = li === 100 ? "" : `brightness(${(li / 100).toFixed(2)})`;
     const decls = [
       `--pc-a:${S.a}`, `--pc-b:${S.b}`, `--pc-c:${S.c}`,
       `--pc-blur:${bl}px`,
-      `--pc-bf:${bl > 0 ? `blur(${bl}px) saturate(.9)` : "none"}`,
+      `--pc-bg-blur:${bl > 0 ? `${fl ? fl + " " : ""}blur(${bl}px) saturate(.9)` : (fl || "none")}`,
       `--pc-bf-sm:${bl > 0 ? `blur(${Math.round(bl * .833)}px)` : "none"}`,
       `--pc-opacity:${((100 - S.glass) / 100).toFixed(2)}`,
       `--pc-light:${(li / 100).toFixed(2)}`,
-      `--pc-flt:${li === 100 ? "none" : `brightness(${(li / 100).toFixed(2)})`}`,
+      `--pc-flt:${fl || "none"}`,
       `--pc-color:${(S.color / 100).toFixed(2)}`,
       `--pc-stop:${S.motion ? "initial" : "none"}`
     ];

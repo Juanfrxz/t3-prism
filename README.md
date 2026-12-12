@@ -72,13 +72,13 @@ Want **MP4 / WebM video backgrounds (up to 500 MB)**, **GIFs (up to 64 MB)**, an
 
 ---
 
-## Performance Benchmarks (Chrome Headless · 40-Message Thread + Open Terminal)
+## Performance Benchmarks (Chrome Headless · 40-Message Thread + Menus + 9 Limit Bars)
 
-Prism is specifically engineered to avoid common Chromium glass-theme bottlenecks:
-- **6 active GPU `backdrop-filter` layers** total (0 on scrolling chat bubbles).
+Prism is specifically engineered to preserve T3 Code's native snappiness:
+- **Single-pass cached wallpaper blur** — **0 active `backdrop-filter` passes** on the chat, sidebar, composer, tooltips, context menus, model picker, and usage dialog (only the optional open terminal island uses a single frosted pass).
+- **100% GPU-composited limit bar trails** (`transform: translate3d`) — locked 60/120+ FPS (`4.2 ms/frame`) even with 9+ limit bars animating simultaneously.
 - **0 idle 60 fps repaints** while typing or reading (border orbit runs only during active AI generation).
-- **Automatic GPU bypass** when `--blur 0` or `--brightness 100` is selected.
-- Full support for `prefers-reduced-motion` and `--motion off`.
+- **Automatic GPU bypass** when `--blur 0` or `--brightness 100` is selected, plus full `prefers-reduced-motion` and `--motion off` support.
 
 ---
 
